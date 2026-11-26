@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { Lang } from "@/lib/content";
+import { formText, privacyPath, SERVICE_CODES } from "@/lib/content";
 import Header from "./Header";
 import Footer from "./Footer";
 import Logo from "./Logo";
@@ -64,8 +65,9 @@ export default function SiteView({
   data: { ro: any; en: any; ru?: any; info: Info };
   lang: Lang;
 }) {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error" | "consent">("idle");
   const t = (data as any)[lang];
+  const f = formText[lang];
   const info = data.info;
 
   /* Apariție lină la scroll pentru elementele marcate cu data-reveal */
@@ -96,8 +98,15 @@ export default function SiteView({
       email: String(fd.get("email") || ""),
       phone: String(fd.get("phone") || ""),
       message: String(fd.get("message") || ""),
+      service: String(fd.get("service") || ""),
+      consent: fd.get("consent") === "on",
+      lang,
       company: String(fd.get("company") || ""),
     };
+    if (!payload.consent) {
+      setState("consent");
+      return;
+    }
     setState("sending");
     try {
       const res = await fetch("/api/lead", {
@@ -263,17 +272,43 @@ export default function SiteView({
                 <Field label={t.contact.name} ph={t.contact.namePh} name="name" required />
                 <Field label={t.contact.email} ph={t.contact.emailPh} name="email" type="email" required />
               </div>
-              <div className="mt-5"><Field label={t.contact.phone} ph={t.contact.phonePh} name="phone" type="tel" /></div>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <Field label={t.contact.phone} ph={t.contact.phonePh} name="phone" type="tel" />
+                <div>
+                  <label htmlFor="service" className="mb-2 block text-sm font-medium text-ink">{f.service}</label>
+                  <select id="service" name="service" defaultValue="" className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none focus:border-cyan focus:ring-2 focus:ring-cyan/20">
+                    <option value="">{f.servicePh}</option>
+                    {SERVICE_CODES.map((code) => (
+                      <option key={code} value={code}>{f.services[code]}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
               <div className="mt-5">
                 <label className="mb-2 block text-sm font-medium text-ink">{t.contact.message}</label>
                 <textarea name="message" rows={4} placeholder={t.contact.messagePh} className="w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none placeholder:text-muted2 focus:border-cyan focus:ring-2 focus:ring-cyan/20" />
               </div>
+              <label className="mt-5 flex items-start gap-3 text-sm text-muted">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  onChange={() => state === "consent" && setState("idle")}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-line accent-cyan"
+                />
+                <span>
+                  {f.consentBefore}
+                  <a href={privacyPath[lang]} target="_blank" className="text-cyan-dark underline hover:text-cyan">{f.consentLink}</a>
+                  {f.consentAfter}
+                </span>
+              </label>
               <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
               <button type="submit" disabled={state === "sending"} className="btn-primary mt-6 disabled:opacity-60">
                 {state === "sending" ? "..." : t.contact.send} {I.arrow({ className: "h-4 w-4" })}
               </button>
-              {state === "sent" && <p className="mt-4 text-sm text-cyan-dark">✓ {lang === "ro" ? "Mesajul a fost trimis. Îți mulțumim!" : "Message sent. Thank you!"}</p>}
-              {state === "error" && <p className="mt-4 text-sm text-red-500">{lang === "ro" ? "A apărut o eroare. Încearcă din nou." : "Something went wrong. Please try again."}</p>}
+              {state === "sent" && <p className="mt-4 text-sm text-cyan-dark">✓ {f.sent}</p>}
+              {state === "error" && <p className="mt-4 text-sm text-red-500">{f.error}</p>}
+              {state === "consent" && <p className="mt-4 text-sm text-red-500">{f.consentRequired}</p>}
             </form>
 
             <div data-reveal style={{ transitionDelay: "120ms" }} className="rounded-xl2 bg-ink p-8 text-white">
@@ -298,7 +333,7 @@ export default function SiteView({
         </div>
       </section>
 
-      <Footer t={t} />
+      <Footer t={t} lang={lang} />
     </main>
   );
 }

@@ -8,6 +8,15 @@ export const leads = pgTable("leads", {
   message: text("message"),
   status: text("status").notNull().default("new"),
   source: text("source").notNull().default("website"),
+  service: text("service"),
+  lang: text("lang"),
+  consentAt: timestamp("consent_at"),
+  consentTextVersion: text("consent_text_version"),
+  // sincronizarea cu Odoo CRM: odooId gol = netrimis
+  odooId: integer("odoo_id"),
+  odooSyncedAt: timestamp("odoo_synced_at"),
+  odooError: text("odoo_error"),
+  odooAttempts: integer("odoo_attempts").notNull().default(0),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

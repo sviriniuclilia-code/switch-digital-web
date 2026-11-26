@@ -77,7 +77,7 @@ export default function FaqView({ data, lang }: { data: any; lang: Lang }) {
         </div>
       </section>
 
-      <Footer t={t} />
+      <Footer t={t} lang={lang} />
     </main>
   );
 }

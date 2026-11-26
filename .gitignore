@@ -1,1 +1,21 @@
-node_modules
+# dependențe
+node_modules/
+
+# build Next.js (se generează la `npm run build` / `next dev`)
+.next/
+out/
+_next/
+/index.html
+/index.txt
+/404.html
+/404/
+*.tsbuildinfo
+
+# secrete: NU se urcă niciodată în git (cheia Odoo, DATABASE_URL, SESSION_SECRET...)
+.env
+.env*
+!.env.example
+
+# macOS / editoare
+.DS_Store
+.vercel

@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/cron/odoo-sync", "schedule": "*/15 * * * *" }
+  ]
+}

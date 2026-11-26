@@ -24,3 +24,15 @@ CREATE TABLE IF NOT EXISTS "admin_users" (
   "password_hash" text NOT NULL,
   "created_at" timestamp DEFAULT now() NOT NULL
 );
+
+-- Consimțământ + sincronizare Odoo CRM (2026-11)
+ALTER TABLE "leads"
+  ADD COLUMN IF NOT EXISTS "service" text,
+  ADD COLUMN IF NOT EXISTS "lang" text,
+  ADD COLUMN IF NOT EXISTS "consent_at" timestamp,
+  ADD COLUMN IF NOT EXISTS "consent_text_version" text,
+  ADD COLUMN IF NOT EXISTS "odoo_id" integer,
+  ADD COLUMN IF NOT EXISTS "odoo_synced_at" timestamp,
+  ADD COLUMN IF NOT EXISTS "odoo_error" text,
+  ADD COLUMN IF NOT EXISTS "odoo_attempts" integer DEFAULT 0 NOT NULL;
+CREATE INDEX IF NOT EXISTS "leads_odoo_pending_idx" ON "leads" ("created_at") WHERE "odoo_id" IS NULL;

@@ -306,3 +306,97 @@ export const contactInfo = {
   facebook: "",
   linkedin: "https://www.linkedin.com/company/switchdigitalmd",
 };
+
+/* ------------------------------------------------------------------ */
+/* Formularul de contact: servicii, consimțământ, confidențialitate.   */
+/* Stau în afara `content`, intenționat: `content` se poate salva în    */
+/* baza de date din /admin, iar o copie mai veche n-ar avea cheile noi. */
+/* ------------------------------------------------------------------ */
+
+/* Adresa paginii de confidențialitate în fiecare limbă (ca la FAQ). */
+export const privacyPath: Record<Lang, string> = {
+  ro: "/confidentialitate",
+  en: "/en/privacy",
+  ru: "/ru/privacy",
+};
+
+/* Versiunea textului de consimțământ. Se salvează pe fiecare lead, ca să
+   știm la ce text a fost de acord omul. Schimb-o când schimbi textul bifei
+   sau politica de confidențialitate. */
+export const CONSENT_VERSION = "2026-11";
+
+/* Codurile serviciilor. Ordinea e și ordinea din formular.
+   În Odoo, fiecare cod devine o etichetă CRM (vezi lib/odoo.ts). */
+export const SERVICE_CODES = ["odoo", "website", "automation", "consulting", "other"] as const;
+export type ServiceCode = (typeof SERVICE_CODES)[number];
+
+export const formText: Record<
+  Lang,
+  {
+    service: string;
+    servicePh: string;
+    services: Record<ServiceCode, string>;
+    consentBefore: string;
+    consentLink: string;
+    consentAfter: string;
+    consentRequired: string;
+    sent: string;
+    error: string;
+    privacy: string;
+  }
+> = {
+  ro: {
+    service: "Ce serviciu te interesează?",
+    servicePh: "Alege (opțional)",
+    services: {
+      odoo: "Implementare Odoo",
+      website: "Site web",
+      automation: "Automatizare / AI",
+      consulting: "Consultanță",
+      other: "Altceva",
+    },
+    consentBefore: "Sunt de acord cu prelucrarea datelor mele personale conform ",
+    consentLink: "Politicii de confidențialitate",
+    consentAfter: ".",
+    consentRequired: "Bifează acordul pentru prelucrarea datelor ca să poți trimite mesajul.",
+    sent: "Mesajul a fost trimis. Îți mulțumim!",
+    error: "A apărut o eroare. Încearcă din nou.",
+    privacy: "Confidențialitate",
+  },
+  en: {
+    service: "Which service are you interested in?",
+    servicePh: "Choose (optional)",
+    services: {
+      odoo: "Odoo implementation",
+      website: "Website",
+      automation: "Automation / AI",
+      consulting: "Consulting",
+      other: "Other",
+    },
+    consentBefore: "I agree to the processing of my personal data in accordance with the ",
+    consentLink: "Privacy Policy",
+    consentAfter: ".",
+    consentRequired: "Please tick the data processing consent to send your message.",
+    sent: "Message sent. Thank you!",
+    error: "Something went wrong. Please try again.",
+    privacy: "Privacy",
+  },
+  ru: {
+    service: "Какая услуга вас интересует?",
+    servicePh: "Выберите (необязательно)",
+    services: {
+      odoo: "Внедрение Odoo",
+      website: "Веб-сайт",
+      automation: "Автоматизация / ИИ",
+      consulting: "Консалтинг",
+      other: "Другое",
+    },
+    consentBefore: "Я согласен(на) на обработку моих персональных данных в соответствии с ",
+    consentLink: "Политикой конфиденциальности",
+    consentAfter: ".",
+    consentRequired: "Отметьте согласие на обработку данных, чтобы отправить сообщение.",
+    sent: "Сообщение отправлено. Спасибо!",
+    error: "Произошла ошибка. Попробуйте ещё раз.",
+    privacy: "Конфиденциальность",
+  },
+};

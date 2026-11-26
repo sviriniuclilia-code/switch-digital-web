@@ -3,7 +3,14 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
-type Lead = { id: string; name: string; email: string; phone: string | null; message: string | null; status: string; createdAt: string };
+type Lead = {
+  id: string; name: string; email: string; phone: string | null; message: string | null; status: string; createdAt: string;
+  service: string | null; odooId: number | null; odooError: string | null; odooAttempts: number;
+};
+
+const serviceLabel: Record<string, string> = {
+  odoo: "Odoo", website: "Site web", automation: "Automatizare / AI", consulting: "Consultanță", other: "Altceva",
+};
 
 function TextInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
@@ -38,11 +45,40 @@ export default function AdminPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [odooUrl, setOdooUrl] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState<string | null>(null); // id-ul lead-ului sau "all"
+  const [syncMsg, setSyncMsg] = useState("");
 
   useEffect(() => {
     fetch("/api/admin/content").then((r) => r.json()).then((j) => { if (j.ok) setDraft(j.data); });
-    fetch("/api/admin/leads").then((r) => r.json()).then((j) => { if (j.ok) setLeads(j.leads); });
+    loadLeads();
   }, []);
+
+  function loadLeads() {
+    return fetch("/api/admin/leads").then((r) => r.json()).then((j) => {
+      if (j.ok) { setLeads(j.leads); setOdooUrl(j.odooUrl); }
+    });
+  }
+
+  async function resend(id?: string) {
+    setSyncing(id ?? "all");
+    setSyncMsg("");
+    const res = await fetch("/api/admin/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(id ? { id } : {}),
+    });
+    const j = await res.json().catch(() => null);
+    if (!id && j?.summary) {
+      setSyncMsg(j.summary.disabled ? "Integrarea Odoo nu e configurată." : `Trimise: ${j.summary.sent}, eșuate: ${j.summary.failed}.`);
+    } else if (id && j?.result?.status === "disabled") {
+      setSyncMsg("Integrarea Odoo nu e configurată.");
+    }
+    await loadLeads();
+    setSyncing(null);
+  }
+
+  const pendingCount = leads.filter((l) => !l.odooId).length;
 
   function edit(mut: (d: any) => void) {
     setDraft((prev: any) => { const d = structuredClone(prev); mut(d); return d; });
@@ -170,21 +206,45 @@ export default function AdminPage() {
         )}
 
         {tab === "leads" && (
+          <>
+          <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
+            {syncMsg && <span className="text-sm text-muted">{syncMsg}</span>}
+            <button onClick={() => resend()} disabled={syncing !== null || pendingCount === 0} className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink hover:border-cyan disabled:opacity-50">
+              {syncing === "all" ? "Se trimite…" : `Retrimite în Odoo toate netrimise (${pendingCount})`}
+            </button>
+          </div>
           <div className="overflow-x-auto rounded-xl border border-line bg-white">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
-                  <th className="p-3">Data</th><th className="p-3">Nume</th><th className="p-3">Contact</th><th className="p-3">Mesaj</th><th className="p-3">Status</th>
+                  <th className="p-3">Data</th><th className="p-3">Nume</th><th className="p-3">Contact</th><th className="p-3">Serviciu</th><th className="p-3">Mesaj</th><th className="p-3">Odoo</th><th className="p-3">Status</th>
                 </tr>
               </thead>
               <tbody>
-                {leads.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-muted">Niciun mesaj încă.</td></tr>}
+                {leads.length === 0 && <tr><td colSpan={7} className="p-6 text-center text-muted">Niciun mesaj încă.</td></tr>}
                 {leads.map((l) => (
                   <tr key={l.id} className="border-b border-line/70 align-top">
                     <td className="p-3 text-muted">{new Date(l.createdAt).toLocaleString("ro-RO")}</td>
                     <td className="p-3 font-medium text-ink">{l.name}</td>
                     <td className="p-3 text-muted"><div>{l.email}</div>{l.phone && <div>{l.phone}</div>}</td>
+                    <td className="p-3 text-muted">{l.service ? serviceLabel[l.service] ?? l.service : "—"}</td>
                     <td className="p-3 max-w-xs text-muted">{l.message}</td>
+                    <td className="p-3 whitespace-nowrap">
+                      {l.odooId ? (
+                        odooUrl
+                          ? <a href={`${odooUrl}/odoo/crm/${l.odooId}`} target="_blank" rel="noopener noreferrer" className="text-cyan-dark hover:underline">✔ #{l.odooId}</a>
+                          : <span className="text-cyan-dark">✔ #{l.odooId}</span>
+                      ) : (
+                        <div>
+                          <span className={l.odooError ? "text-red-500" : "text-muted"} title={l.odooError ?? "Netrimis"}>
+                            {l.odooError ? `⚠ eroare (${l.odooAttempts})` : "— netrimis"}
+                          </span>
+                          <button onClick={() => resend(l.id)} disabled={syncing !== null} className="mt-1 block text-xs text-cyan-dark hover:underline disabled:opacity-50">
+                            {syncing === l.id ? "Se trimite…" : "Retrimite în Odoo"}
+                          </button>
+                        </div>
+                      )}
+                    </td>
                     <td className="p-3">
                       <select value={l.status} onChange={(e) => setStatus(l.id, e.target.value)} className="rounded-lg border border-line px-2 py-1 text-sm">
                         <option value="new">nou</option>
@@ -197,6 +257,7 @@ export default function AdminPage() {
               </tbody>
             </table>
           </div>
+          </>
         )}
       </div>
     </main>
