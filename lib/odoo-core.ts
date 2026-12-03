@@ -34,7 +34,7 @@ function toInt(v: string | undefined): number | undefined {
   return Number.isFinite(n) && n > 0 ? n : undefined;
 }
 
-/** „odoo:1, website:2" → { odoo: 1, website: 2 }. Ignoră ce nu înțelege. */
+/** „existing:1, odoo:2" → { existing: 1, odoo: 2 }. Ignoră ce nu înțelege. */
 export function parseTagIds(raw: string | undefined): Partial<Record<ServiceCode, number>> {
   const out: Partial<Record<ServiceCode, number>> = {};
   for (const part of (raw || "").split(",")) {

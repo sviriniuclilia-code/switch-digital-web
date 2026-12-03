@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import type { Lang } from "@/lib/content";
-import { formText, privacyPath, SERVICE_CODES } from "@/lib/content";
+import { formText, privacyPath, SERVICE_CODES, switchyText } from "@/lib/content";
 import Header from "./Header";
 import Footer from "./Footer";
 import Logo from "./Logo";
@@ -56,7 +56,17 @@ function CountUp({ value }: { value: string }) {
   return <span ref={ref}>{display}</span>;
 }
 
-type Info = { email: string; phone: string; location: string; facebook: string; linkedin: string };
+/* Ordinea butoanelor sociale. Un link gol nu apare. */
+export function socialLinks(info: Partial<Record<string, string>>) {
+  return [
+    { label: "Instagram", href: info.instagram },
+    { label: "Facebook", href: info.facebook },
+    { label: "TikTok", href: info.tiktok },
+    { label: "LinkedIn", href: info.linkedin },
+  ].filter((s): s is { label: string; href: string } => !!s.href);
+}
+
+type Info = { email: string; phone: string; location: string; instagram: string; facebook: string; tiktok: string; linkedin: string };
 
 export default function SiteView({
   data,
@@ -69,6 +79,7 @@ export default function SiteView({
   const t = (data as any)[lang];
   const f = formText[lang];
   const info = data.info;
+  const sw = switchyText[lang];
 
   /* Apariție lină la scroll pentru elementele marcate cu data-reveal */
   useEffect(() => {
@@ -238,6 +249,30 @@ export default function SiteView({
         </div>
       </section>
 
+      {/* Alex și Switchy — aceeași poveste ca în reels */}
+      <section id="switchy" className="bg-white">
+        <div className="container-x grid gap-10 py-20 md:grid-cols-[1fr_1.35fr] md:items-center md:py-24">
+          <div data-reveal>
+            <span className="eyebrow">{sw.eyebrow}</span>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">{sw.title}</h2>
+            <p className="mt-5 max-w-md leading-relaxed text-muted">{sw.body}</p>
+            <a href="#contact" className="btn-primary mt-8">{sw.cta} {I.arrow({ className: "h-4 w-4" })}</a>
+            <p className="mt-6 text-sm text-muted">
+              {sw.follow}{" "}
+              {socialLinks(info).filter((s) => s.label !== "LinkedIn").map((s, i, arr) => (
+                <span key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-medium text-cyan-dark underline-offset-2 hover:underline">{s.label}</a>
+                  {i < arr.length - 2 ? ", " : i === arr.length - 2 ? (lang === "en" ? " and " : lang === "ru" ? " и " : " și ") : "."}
+                </span>
+              ))}
+            </p>
+          </div>
+          <div data-reveal style={{ transitionDelay: "120ms" }}>
+            <img src="/switchy-alex.webp" alt={sw.alt} width={1400} height={716} loading="lazy" className="h-auto w-full" />
+          </div>
+        </div>
+      </section>
+
       {/* About */}
       <section id="despre" className="bg-ground">
         <div className="container-x grid gap-12 py-20 md:grid-cols-2 md:items-center md:py-24">
@@ -320,20 +355,17 @@ export default function SiteView({
                 <li className="flex items-center gap-3">{I.pin({ className: "h-5 w-5 text-cyan-light" })}<span>{info.location}</span></li>
               </ul>
               <div className="mt-8 text-xs font-semibold uppercase tracking-widest text-muted2">{t.contact.follow}</div>
-              <div className="mt-3 flex gap-3">
-                {info.facebook && (
-                  <a href={info.facebook} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/15 px-4 py-2 text-sm transition hover:border-cyan">Facebook</a>
-                )}
-                {info.linkedin && (
-                  <a href={info.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/15 px-4 py-2 text-sm transition hover:border-cyan">LinkedIn</a>
-                )}
+              <div className="mt-3 flex flex-wrap gap-3">
+                {socialLinks(info).map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/15 px-4 py-2 text-sm transition hover:border-cyan">{s.label}</a>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <Footer t={t} lang={lang} />
+      <Footer t={t} lang={lang} info={info} />
     </main>
   );
 }

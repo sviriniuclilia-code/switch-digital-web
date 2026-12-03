@@ -1,46 +1,60 @@
-# Switch Digital — Website (Modul 1)
+# Switch Digital — website
 
-Site custom construit în **Next.js 14 + TypeScript + Tailwind CSS**, cu brandul Switch Digital, conținut RO/EN și font Poppins auto-găzduit. Îl deții integral.
+Site-ul switchdigital.md: **Next.js 14 + TypeScript + Tailwind CSS**, în română, engleză și rusă, cu font Poppins găzduit local. Rulează pe **Vercel**, cu baza de date **Neon (Postgres)**.
 
-## Cum îl rulezi local
+## Ce face
+
+- **Pagini:** principală (`/`, `/en`, `/ru`), întrebări frecvente (`/intrebari-frecvente`, `/en/faq`, `/ru/faq`), confidențialitate (`/confidentialitate`, `/en/privacy`, `/ru/privacy`).
+- **Formular de contact:** validare, limită de cereri, protecție anti-spam și bifă de acord obligatorie (Legea 195/2024). Fiecare lead se salvează întâi în baza de date, apoi se trimite în **Odoo CRM**.
+- **Admin (`/admin`):** editezi textele și datele de contact, vezi lead-urile și retrimiți în Odoo ce n-a ajuns.
+- **SEO:** `sitemap.xml`, `robots.txt`, `llms.txt`, hreflang între limbi, date structurate pentru firmă (cu profilurile sociale) și pentru FAQ.
+
+## Rulare locală
+
 ```bash
 npm install
-npm run dev
-# deschide http://localhost:3000
+cp .env.example .env      # completezi DATABASE_URL, SESSION_SECRET etc.
+npm run seed              # creează contul de admin (o singură dată)
+npm run dev               # http://localhost:3000
 ```
 
-## Cum îl publici GRATUIT
-Momentan site-ul e **static** (`output: 'export'` în `next.config.mjs`), deci merge pe orice găzduire gratuită:
+Verificări înainte de publicare:
 
-- **Vercel** (recomandat): urci proiectul pe GitHub → import în vercel.com → deploy automat. Plan gratuit.
-- **Cloudflare Pages / Netlify**: la fel, conectezi repo-ul; build command `npm run build`, folder `out`.
-- Apoi conectezi domeniul **switchdigital.md** din panoul găzduirii (DNS).
+```bash
+npm test                  # testele integrării Odoo
+npx tsc --noEmit          # verificarea tipurilor
+npm run build             # build-ul de producție
+```
 
-> Când adăugăm Modulul 2 (backend securizat + CMS + formular care salvează date), scoatem `output: 'export'` și rămânem pe Vercel (are și partea de server). Baza de date: Neon/Supabase (plan gratuit la început).
+## Variabile de mediu
+
+Lista completă e în `.env.example`. Pe scurt:
+
+| Variabilă | La ce folosește |
+|---|---|
+| `DATABASE_URL` | Baza de date Neon |
+| `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Autentificarea în `/admin` |
+| `ODOO_URL`, `ODOO_DB`, `ODOO_API_KEY`, `ODOO_TEAM_ID` | Trimiterea lead-urilor în Odoo. Dacă lipsesc, lead-urile se salvează doar în baza de date. |
+| `ODOO_SOURCE_ID`, `ODOO_MEDIUM_ID`, `ODOO_TAG_IDS` | Opționale: sursa, canalul și eticheta CRM pentru fiecare serviciu (`existing:1,odoo:2,...`) |
+| `CRON_SECRET` | Protejează retrimiterea automată (`/api/cron/odoo-sync`, programată în `vercel.json`) |
+
+## Unde editezi
+
+- **Texte (RO/EN/RU):** `lib/content.ts` → obiectul `content`. Se pot edita și din `/admin`. Atenție: după prima salvare din admin, textele din baza de date au prioritate față de cele din cod.
+- **Formular, confidențialitate, secțiunea cu Alex și Switchy:** tot în `lib/content.ts` (`formText`, `switchyText`). Acestea rămân în cod, nu în admin.
+- **Date de contact și rețele sociale:** `contactInfo` din `lib/content.ts` sau din `/admin`. Un câmp lăsat gol în admin ia valoarea din cod.
+- **Culori:** `tailwind.config.ts` (`ink`, `cyan` etc.).
+- **Imagini:** `public/` (logo-uri, `lilia.jpg`, `switchy-alex.webp`).
 
 ## Structura
+
 ```
-app/
-  layout.tsx      # font Poppins self-hosted, meta/SEO
-  page.tsx        # toate secțiunile (Hero, Servicii, Valori, Proces, Despre, Contact, Footer)
-  globals.css     # Tailwind + stiluri de bază
-  fonts/          # Poppins (Regular, Medium, Bold)
-lib/
-  content.ts      # TOT textul, RO + EN (ușor de editat)
-public/           # logo-uri SVG
-tailwind.config.ts
+app/            # pagini, API (lead, admin, cron), layout, sitemap, robots
+components/     # SiteView (pagina principală), Header, Footer, FaqView, PrivacyView
+lib/            # content (texte), site (texte din DB sau din cod), db, schema,
+                # validation, ratelimit, auth, odoo + odoo-core (integrarea CRM)
+drizzle/        # schema SQL inițială
+scripts/        # seed-admin
+tests/          # testele integrării Odoo
+public/         # imagini, llms.txt
 ```
-
-## Ce editezi ușor
-- **Texte**: `lib/content.ts` (RO și EN, într-un singur loc).
-- **Culori**: `tailwind.config.ts` (ink, cyan etc.).
-- **Linkuri social**: `contactInfo` din `lib/content.ts`.
-
-## Note
-- Formularul de contact afișează deocamdată o confirmare, dar **nu trimite date nicăieri** (sigur). Salvarea securizată vine în Modulul 2.
-- Câmpurile colectate (nume, email, telefon, mesaj) sunt pregătite pentru exportul viitor în CRM Odoo (Modul 3).
-
-## Roadmap
-- **Modul 1** ✔ Website (acesta)
-- **Modul 2** — Admin/CMS + bază de date + formular securizat (validare, rate-limit, protecție anti-spam, date needitabile din extern)
-- **Modul 3** — API către Odoo (nume, telefon, cerință → CRM)

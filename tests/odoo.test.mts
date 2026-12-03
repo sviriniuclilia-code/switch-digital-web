@@ -21,7 +21,7 @@ const cfg: OdooConfig = {
   teamId: 1,
   sourceId: 15,
   mediumId: 1,
-  tagIds: { odoo: 1, website: 2 },
+  tagIds: { existing: 1, odoo: 2 },
   timeoutMs: 1000,
 };
 
@@ -62,7 +62,7 @@ test("readOdooConfig: oprită dacă lipsește oricare variabilă obligatorie", (
 });
 
 test("parseTagIds: citește perechile valide și ignoră restul", () => {
-  assert.deepEqual(parseTagIds("odoo:1, website:2,gresit,automation:x"), { odoo: 1, website: 2 });
+  assert.deepEqual(parseTagIds("existing:1, odoo:2,gresit,automation:x"), { existing: 1, odoo: 2 });
   assert.deepEqual(parseTagIds(undefined), {});
 });
 
@@ -77,7 +77,7 @@ test("buildLeadVals: maparea din specificație", () => {
   assert.equal(v.user_id, false);
   assert.equal(v.source_id, 15);
   assert.equal(v.medium_id, 1);
-  assert.deepEqual(v.tag_ids, [[6, 0, [1]]]);
+  assert.deepEqual(v.tag_ids, [[6, 0, [2]]]);
 });
 
 test("buildLeadVals: fără serviciu sau telefon, câmpurile lipsesc", () => {

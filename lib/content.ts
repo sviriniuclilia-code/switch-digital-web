@@ -25,9 +25,9 @@ export const content = {
     },
     switchRows: ["Soluții digitale", "Optimizare", "Procese stabilite"],
     stats: [
-      { k: "100%", v: "Soluții pe măsură" },
-      { k: "4 pași", v: "De la analiză la suport" },
-      { k: "0 complicații", v: "Totul explicat simplu" },
+      { k: "Gratuit", v: "Diagnosticul inițial" },
+      { k: "Plan scris", v: "Cu costuri și termene" },
+      { k: "Zero", v: "Licențe inutile" },
     ],
     services: {
       eyebrow: "Servicii",
@@ -35,7 +35,7 @@ export const content = {
       sub: "Digitalizează azi, ca să poți folosi AI mâine.",
       items: [
         { icon: "search", title: "Analiză și consultanță de procese", desc: "Îți analizăm procesele și obiectivele și îți arătăm exact ce merită digitalizat și cu ce prioritate." },
-        { icon: "layers", title: "Alegerea soluțiilor potrivite", desc: "Identificăm instrumentele SaaS care îți acoperă nevoile cu costuri minime — Microsoft 365, Google Workspace, Odoo — folosite la maximum, fără licențe inutile." },
+        { icon: "layers", title: "Alegerea soluțiilor potrivite", desc: "Pornim de la ce ai deja — Microsoft 365, Google Workspace sau altele — și îl folosim la maximum. Dacă îți lipsește un sistem, avem și o variantă fără licență plătită: Odoo Community, open-source. Plătești doar adaptarea la firma ta și găzduirea." },
         { icon: "bolt", title: "Implementare și automatizare", desc: "Configurăm sistemele, automatizăm sarcinile repetitive și conectăm tot ce folosești." },
         { icon: "headset", title: "Optimizare și suport", desc: "Monitorizăm, îmbunătățim și rămânem alături pe termen lung." },
         { icon: "sparkles", title: "Pregătire și integrare AI", desc: "AI funcționează doar pe procese ordonate și date curate. Le punem la punct, apoi integrăm instrumentele care aduc valoare reală." },
@@ -65,9 +65,9 @@ export const content = {
     about: {
       eyebrow: "Despre noi",
       title: "Misiunea noastră",
-      mission: "Companiile plătesc pentru soluții digitale din care nu folosesc nici jumătate — apoi cumpără altele. Noi pornim invers: întâi scoatem tot ce se poate din ce ai deja, apoi completăm doar ce lipsește cu adevărat.",
+      mission: "Multe firme plătesc pentru soluții digitale pe care le folosesc doar parțial — apoi cumpără altele. Noi pornim invers: întâi scoatem tot ce se poate din ce ai deja, apoi completăm doar ce lipsește cu adevărat.",
       founderName: "Lilia Sviriniuc",
-      founderRole: "Fondator",
+      founderRole: "Fondatoare",
       founderBio: "Șapte ani în management și implementare de soluții digitale: am coordonat echipe mari, pe care le-am optimizat și digitalizat, am implementat sisteme ERP în companii din Moldova. Peste tot am văzut același lucru: Office 365 redus la Word și stocare de fișiere, Odoo folosit pentru o singură funcție — deși acoperă aproape tot ce-i trebuie unei afaceri. Soluția era mereu să se cumpere altceva. Am pornit Switch Digital ca să schimb ordinea asta — și s-o fac pentru cât mai multe afaceri, nu doar pentru una.",
     },
     faq: {
@@ -80,8 +80,8 @@ export const content = {
         { q: "Cât durează?", a: "Depinde destul de mult, așa că nu-ți dăm o cifră înainte să ne uităm. Un proiect poate însemna câteva săptămâni sau două-trei luni, iar diferența o fac trei lucruri: dacă ai deja sisteme sau pornim de la zero, cât de așezate sunt procesele tale, și cât de disponibilă e echipa ta pentru întrebări și instruire. Planul pe care îl primești după diagnostic conține termene, nu doar costuri." },
         { q: "Ce se întâmplă după diagnostic?", a: "Primești rezumatul și decizi tu. Dacă vrei să mergem mai departe, îți facem o ofertă cu pași, costuri și termene clare. Dacă nu, nu te caută nimeni săptămânal." },
         { q: "Am deja un om de IT. De ce aș avea nevoie de voi?", a: "Probabil chiar poate să implementeze. Un specialist care cunoaște bine funcționalitățile duce treaba la capăt — are nevoie doar de indicații unde anume merită intervenit. Diferența e în altă parte: analiza fluxurilor de lucru. A ști cum funcționează un sistem nu e același lucru cu a ști ce proces din firma ta merită schimbat, în ce ordine și de ce. De aceea putem lucra și doar până acolo: facem analiza și planul de implementare, iar omul tău îl duce mai departe." },
-        { q: "Am deja Microsoft 365. Ce mai puteți face pentru mine?", a: "De obicei, destul de mult. Majoritatea companiilor folosesc sub jumătate din ce plătesc deja — Office 365 rămâne Word, Excel și un loc de ținut fișiere, deși acoperă mult mai mult. Primul lucru pe care îl căutăm nu e ce să cumperi, ci ce ai și nu folosești." },
-        { q: "Sunteți legați de un anumit furnizor de software?", a: "Nu. Alegem soluția potrivită nevoii tale, nu te potrivim pe tine unei soluții. Lucrăm cu Microsoft 365, Google Workspace, Odoo și altele — iar dacă ce ai deja acoperă nevoia, îți spunem asta în loc să-ți vindem altceva." },
+        { q: "Am deja Microsoft 365. Ce mai puteți face pentru mine?", a: "De obicei, destul de mult. În firmele cu care lucrăm vedem des același lucru: Office 365 rămâne Word, Excel și un loc de ținut fișiere, deși acoperă mult mai mult. Primul lucru pe care îl căutăm nu e ce să cumperi, ci ce ai și nu folosești." },
+        { q: "Sunteți legați de un anumit furnizor de software?", a: "Nu. Alegem soluția potrivită nevoii tale, nu te potrivim pe tine unei soluții. Lucrăm cu Microsoft 365, Google Workspace, Odoo și altele — iar dacă ce ai deja acoperă nevoia, îți spunem asta în loc să-ți vindem altceva. Iar dacă ai nevoie de un sistem nou — CRM, vânzări, stocuri, facturare — avem și o variantă fără licență plătită: Odoo Community, open-source. Nu plătești abonament per utilizator, doar adaptarea la procesele tale și găzduirea." },
         { q: "Lucrați doar cu companii mari?", a: "Nu, dimpotrivă. Lucrăm cu antreprenori și firme mici și mijlocii. La scara asta se văd cel mai repede rezultatele: sunt mai puține sisteme de aliniat și deciziile se iau fără trei niveluri de aprobare." },
         { q: "Dacă folosesc AI, mai am nevoie de sisteme digitale?", a: "Da. AI-ul nu le înlocuiește, lucrează pe ele — răspunde pe baza datelor la care are acces. Dacă informația despre clienți e împrăștiată prin email, WhatsApp și convorbiri pe care nu le-a notat nimeni, n-are ce citi. Sistemele digitale sunt locul unde datele devin structurate, iar acolo AI-ul chiar ajută." },
       ],
@@ -103,7 +103,6 @@ export const content = {
       error: "A apărut o eroare. Încearcă din nou.",
       detailsTitle: "Date de contact",
       follow: "Urmărește-ne",
-      note: "Formularul va fi conectat la backendul securizat în Modulul 2.",
     },
     footer: { rights: "Toate drepturile rezervate.", tagline: "Tehnologia care îți optimizează afacerea." },
   },
@@ -120,9 +119,9 @@ export const content = {
     },
     switchRows: ["Digital solutions", "Optimization", "Established processes"],
     stats: [
-      { k: "100%", v: "Tailored solutions" },
-      { k: "4 steps", v: "From analysis to support" },
-      { k: "0 hassle", v: "Everything explained simply" },
+      { k: "Free", v: "Initial assessment" },
+      { k: "Written plan", v: "With costs and timelines" },
+      { k: "Zero", v: "Unnecessary licenses" },
     ],
     services: {
       eyebrow: "Services",
@@ -130,7 +129,7 @@ export const content = {
       sub: "Digitize today, so you can use AI tomorrow.",
       items: [
         { icon: "search", title: "Process analysis & consulting", desc: "We analyze your processes and goals and show you exactly what's worth digitizing and in what order." },
-        { icon: "layers", title: "Choosing the right solutions", desc: "We identify the SaaS tools that cover your needs at minimal cost — Microsoft 365, Google Workspace, Odoo — used to the fullest, with no unnecessary licenses." },
+        { icon: "layers", title: "Choosing the right solutions", desc: "We start from what you already have — Microsoft 365, Google Workspace or others — and use it to the fullest. If you're missing a system, we also have a no-license option: Odoo Community, open source. You only pay for tailoring it to your business and for hosting." },
         { icon: "bolt", title: "Implementation & automation", desc: "We set up systems, automate repetitive tasks and connect everything you use." },
         { icon: "headset", title: "Optimization & support", desc: "We monitor, improve and stay with you for the long run." },
         { icon: "sparkles", title: "AI readiness & integration", desc: "AI only works on organized processes and clean data. We put those in order first, then integrate the tools that bring real value." },
@@ -160,7 +159,7 @@ export const content = {
     about: {
       eyebrow: "About us",
       title: "Our mission",
-      mission: "Companies pay for digital tools they use less than half of — then buy more. We start the other way around: first we get everything out of what you already have, then we add only what's genuinely missing.",
+      mission: "Many businesses pay for digital tools they only partly use — then buy more. We start the other way around: first we get everything out of what you already have, then we add only what's genuinely missing.",
       founderName: "Lilia Sviriniuc",
       founderRole: "Founder",
       founderBio: "Seven years in management and digital-solution implementation: I've led large teams, optimizing and digitizing them, and implemented ERP systems in companies across Moldova. Everywhere I saw the same thing: Office 365 reduced to Word and file storage, Odoo used for a single function, though it covers almost everything a business needs. The answer was always to buy something new. I started Switch Digital to reverse that order — and to do it for as many businesses as possible, not just one.",
@@ -175,8 +174,8 @@ export const content = {
         { q: "How long does it take?", a: "It varies quite a bit, so we won't give you a number before we've looked. A project can mean a few weeks or two to three months, and three things make the difference: whether you already have systems or we start from scratch, how settled your processes are, and how available your team is for questions and training. The plan you get after the assessment includes timelines, not just costs." },
         { q: "What happens after the assessment?", a: "You get the summary and you decide. If you want to go further, we prepare an offer with clear steps, costs and timelines. If not, nobody calls you every week." },
         { q: "We already have an IT person. Why would we need you?", a: "They probably can implement it. A specialist who knows the functionality well will get it done — they just need guidance on where it's worth intervening. The difference is elsewhere: analyzing the workflows. Knowing how a system works isn't the same as knowing which process in your company is worth changing, in what order, and why. So we can also work just that far: we do the analysis and the implementation plan, and your person takes it from there." },
-        { q: "We already have Microsoft 365. What more can you do?", a: "Usually quite a lot. Most companies use less than half of what they already pay for — Office 365 stays Word, Excel and a place to keep files, though it covers far more. The first thing we look for isn't what you should buy, but what you have and don't use." },
-        { q: "Are you tied to a particular software vendor?", a: "No. We pick the right solution for your need, we don't fit you to a solution. We work with Microsoft 365, Google Workspace, Odoo and others — and if what you already have covers the need, we'll tell you that instead of selling you something else." },
+        { q: "We already have Microsoft 365. What more can you do?", a: "Usually quite a lot. In the companies we work with we often see the same thing: Office 365 stays Word, Excel and a place to keep files, though it covers far more. The first thing we look for isn't what you should buy, but what you have and don't use." },
+        { q: "Are you tied to a particular software vendor?", a: "No. We pick the right solution for your need, we don't fit you to a solution. We work with Microsoft 365, Google Workspace, Odoo and others — and if what you already have covers the need, we'll tell you that instead of selling you something else. And if you need a new system — CRM, sales, inventory, invoicing — we also have a no-license option: Odoo Community, open source. No per-user subscription; you only pay for tailoring it to your processes and for hosting." },
         { q: "Do you only work with large companies?", a: "No, quite the opposite. We work with entrepreneurs and small to medium businesses. At that scale results show fastest: there are fewer systems to align and decisions don't need three levels of approval." },
         { q: "If I use AI, do I still need digital systems?", a: "Yes. AI doesn't replace them, it runs on them — it answers based on the data it can access. If your customer information is scattered across email, WhatsApp and calls nobody wrote down, there's nothing for it to read. Digital systems are where data becomes structured, and that's where AI actually helps." },
       ],
@@ -198,7 +197,6 @@ export const content = {
       error: "Something went wrong. Please try again.",
       detailsTitle: "Contact details",
       follow: "Follow us",
-      note: "The form will be connected to the secure backend in Module 2.",
     },
     footer: { rights: "All rights reserved.", tagline: "Technology that optimizes your business." },
   },
@@ -215,9 +213,9 @@ export const content = {
     },
     switchRows: ["Цифровые решения", "Оптимизация", "Выстроенные процессы"],
     stats: [
-      { k: "100%", v: "Решения под задачу" },
-      { k: "4 шага", v: "От анализа до поддержки" },
-      { k: "0 сложностей", v: "Всё объясняем простыми словами" },
+      { k: "Бесплатно", v: "Первичная диагностика" },
+      { k: "План", v: "Со сроками и стоимостью" },
+      { k: "Ноль", v: "Лишних лицензий" },
     ],
     services: {
       eyebrow: "Услуги",
@@ -225,7 +223,7 @@ export const content = {
       sub: "Оцифруйте сегодня, чтобы завтра использовать ИИ.",
       items: [
         { icon: "search", title: "Анализ и консалтинг процессов", desc: "Разбираем ваши процессы и цели и показываем, что именно стоит оцифровать и в каком порядке." },
-        { icon: "layers", title: "Подбор подходящих решений", desc: "Находим SaaS-инструменты, которые закрывают ваши задачи с минимальными затратами — Microsoft 365, Google Workspace, Odoo — используемые на полную, без лишних лицензий." },
+        { icon: "layers", title: "Подбор подходящих решений", desc: "Начинаем с того, что у вас уже есть, — Microsoft 365, Google Workspace или другое — и используем это на полную. Если не хватает системы, есть вариант без платной лицензии: Odoo Community, open source. Вы платите только за настройку под ваш бизнес и хостинг." },
         { icon: "bolt", title: "Внедрение и автоматизация", desc: "Настраиваем системы, автоматизируем рутинные задачи и связываем всё, чем вы пользуетесь." },
         { icon: "headset", title: "Оптимизация и поддержка", desc: "Следим, улучшаем и остаёмся рядом надолго." },
         { icon: "sparkles", title: "Подготовка и внедрение ИИ", desc: "ИИ работает только на упорядоченных процессах и чистых данных. Сначала приводим их в порядок, затем внедряем инструменты, которые дают реальную пользу." },
@@ -255,9 +253,9 @@ export const content = {
     about: {
       eyebrow: "О нас",
       title: "Наша миссия",
-      mission: "Компании платят за цифровые решения, которые используют меньше чем наполовину — и покупают новые. Мы идём от обратного: сначала извлекаем всё возможное из того, что у вас уже есть, а затем добавляем только то, чего действительно не хватает.",
+      mission: "Многие компании платят за цифровые решения, которые используют лишь частично, — и покупают новые. Мы идём от обратного: сначала извлекаем всё возможное из того, что у вас уже есть, а затем добавляем только то, чего действительно не хватает.",
       founderName: "Lilia Sviriniuc",
-      founderRole: "Основатель",
+      founderRole: "Основательница",
       founderBio: "Семь лет в управлении и внедрении цифровых решений: я руководила большими командами, оптимизировала и оцифровывала их работу, внедряла ERP-системы в компаниях Молдовы. Везде я видела одно и то же: Office 365, сведённый к Word и хранению файлов; Odoo, используемый для одной функции — хотя он закрывает почти всё, что нужно бизнесу. Решением всегда была покупка чего-то нового. Я основала Switch Digital, чтобы изменить этот порядок — и делать это для многих компаний, а не для одной.",
     },
     faq: {
@@ -270,8 +268,8 @@ export const content = {
         { q: "Сколько времени это займёт?", a: "По-разному, поэтому мы не называем срок, пока не посмотрим. Проект может занять несколько недель или два-три месяца, и разницу определяют три вещи: есть ли у вас системы или начинаем с нуля, насколько выстроены процессы и насколько ваша команда доступна для вопросов и обучения. План, который вы получаете после диагностики, содержит сроки, а не только стоимость." },
         { q: "Что происходит после диагностики?", a: "Вы получаете резюме и решаете сами. Если хотите продолжить, готовим предложение с понятными шагами, стоимостью и сроками. Если нет — вам никто не звонит каждую неделю." },
         { q: "У нас уже есть свой IT-специалист. Зачем нам вы?", a: "Скорее всего, он действительно может это внедрить. Специалист, который хорошо знает функциональность, доведёт дело до конца — ему нужны только указания, где именно стоит вмешаться. Разница в другом: в анализе рабочих процессов. Знать, как работает система, — не то же самое, что понимать, какой процесс в вашей компании стоит менять, в каком порядке и зачем. Поэтому мы можем сделать только эту часть: анализ и план внедрения, а ваш специалист продолжит сам." },
-        { q: "У нас уже есть Microsoft 365. Что ещё вы можете сделать?", a: "Обычно довольно много. Большинство компаний используют меньше половины того, за что уже платят: Office 365 остаётся Word, Excel и местом для файлов, хотя умеет гораздо больше. Первое, что мы ищем, — не что вам купить, а что у вас есть и не используется." },
-        { q: "Вы привязаны к конкретному поставщику ПО?", a: "Нет. Мы подбираем решение под вашу задачу, а не подгоняем вас под решение. Работаем с Microsoft 365, Google Workspace, Odoo и другими — и если то, что у вас уже есть, закрывает потребность, мы так и скажем, вместо того чтобы продавать что-то ещё." },
+        { q: "У нас уже есть Microsoft 365. Что ещё вы можете сделать?", a: "Обычно довольно много. В компаниях, с которыми мы работаем, мы часто видим одно и то же: Office 365 остаётся Word, Excel и местом для файлов, хотя умеет гораздо больше. Первое, что мы ищем, — не что вам купить, а что у вас есть и не используется." },
+        { q: "Вы привязаны к конкретному поставщику ПО?", a: "Нет. Мы подбираем решение под вашу задачу, а не подгоняем вас под решение. Работаем с Microsoft 365, Google Workspace, Odoo и другими — и если то, что у вас уже есть, закрывает потребность, мы так и скажем, вместо того чтобы продавать что-то ещё. А если нужна новая система — CRM, продажи, склад, счета — у нас есть вариант без платной лицензии: Odoo Community, open source. Никакой подписки за пользователя: вы платите только за настройку под ваши процессы и хостинг." },
         { q: "Вы работаете только с крупными компаниями?", a: "Нет, скорее наоборот. Мы работаем с предпринимателями и малым и средним бизнесом. На этом масштабе результат виден быстрее всего: меньше систем нужно согласовывать, а решения принимаются без трёх уровней утверждения." },
         { q: "Если я использую ИИ, нужны ли мне цифровые системы?", a: "Да. ИИ их не заменяет, он работает на них — отвечает на основе данных, к которым имеет доступ. Если информация о клиентах разбросана по почте, WhatsApp и звонкам, которые никто не записал, читать ему нечего. Цифровые системы — это место, где данные становятся структурированными, и именно там ИИ действительно помогает." },
       ],
@@ -293,7 +291,6 @@ export const content = {
       error: "Произошла ошибка. Попробуйте ещё раз.",
       detailsTitle: "Контактные данные",
       follow: "Мы в соцсетях",
-      note: "Форма будет подключена к защищённому бэкенду в Модуле 2.",
     },
     footer: { rights: "Все права защищены.", tagline: "Технологии, которые оптимизируют ваш бизнес." },
   },
@@ -303,7 +300,9 @@ export const contactInfo = {
   email: "contact@switchdigital.md",
   phone: "+373 60 360 488",
   location: "Chișinău, Moldova",
-  facebook: "",
+  instagram: "https://www.instagram.com/switchdigital_md/",
+  facebook: "https://www.facebook.com/profile.php?id=61597170840144",
+  tiktok: "https://www.tiktok.com/@switchdigital.md",
   linkedin: "https://www.linkedin.com/company/switchdigitalmd",
 };
 
@@ -327,7 +326,7 @@ export const CONSENT_VERSION = "2026-11";
 
 /* Codurile serviciilor. Ordinea e și ordinea din formular.
    În Odoo, fiecare cod devine o etichetă CRM (vezi lib/odoo.ts). */
-export const SERVICE_CODES = ["odoo", "website", "automation", "consulting", "other"] as const;
+export const SERVICE_CODES = ["existing", "odoo", "automation", "consulting", "other"] as const;
 export type ServiceCode = (typeof SERVICE_CODES)[number];
 
 export const formText: Record<
@@ -349,8 +348,8 @@ export const formText: Record<
     service: "Ce serviciu te interesează?",
     servicePh: "Alege (opțional)",
     services: {
-      odoo: "Implementare Odoo",
-      website: "Site web",
+      existing: "Optimizarea instrumentelor pe care le am",
+      odoo: "Sistem nou fără licență plătită (Odoo)",
       automation: "Automatizare / AI",
       consulting: "Consultanță",
       other: "Altceva",
@@ -367,8 +366,8 @@ export const formText: Record<
     service: "Which service are you interested in?",
     servicePh: "Choose (optional)",
     services: {
-      odoo: "Odoo implementation",
-      website: "Website",
+      existing: "Getting more from tools I already have",
+      odoo: "New system with no license fees (Odoo)",
       automation: "Automation / AI",
       consulting: "Consulting",
       other: "Other",
@@ -385,8 +384,8 @@ export const formText: Record<
     service: "Какая услуга вас интересует?",
     servicePh: "Выберите (необязательно)",
     services: {
-      odoo: "Внедрение Odoo",
-      website: "Веб-сайт",
+      existing: "Оптимизация инструментов, которые у меня уже есть",
+      odoo: "Новая система без платной лицензии (Odoo)",
       automation: "Автоматизация / ИИ",
       consulting: "Консалтинг",
       other: "Другое",
@@ -398,5 +397,39 @@ export const formText: Record<
     sent: "Сообщение отправлено. Спасибо!",
     error: "Произошла ошибка. Попробуйте ещё раз.",
     privacy: "Конфиденциальность",
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* Secțiunea cu Alex și Switchy (personajele din reels).                */
+/* Stă în afara `content` din același motiv ca formText.                */
+/* ------------------------------------------------------------------ */
+export const switchyText: Record<
+  Lang,
+  { eyebrow: string; title: string; body: string; cta: string; follow: string; alt: string }
+> = {
+  ro: {
+    eyebrow: "Înainte să cumperi încă o aplicație",
+    title: "Stai puțin… nu cumva o ai deja?",
+    body: "Alex are o firmă și multe idei. Când apare o nevoie nouă, se gândește la încă o aplicație. Switchy îi arată că funcția căutată e deja în sistemul lui, doar că n-a fost pornită. Asta facem și noi: căutăm întâi ce ai deja.",
+    cta: "Vezi ce poți porni la tine",
+    follow: "Poveștile lui Alex și Switchy, pe",
+    alt: "Alex ține o pictogramă de aplicație nouă, iar Switchy îi arată aceeași funcție, deja existentă, pe monitorul lui",
+  },
+  en: {
+    eyebrow: "Before you buy one more app",
+    title: "Wait… don't you already have it?",
+    body: "Alex runs a business and has plenty of ideas. When a new need comes up, he thinks of one more app. Switchy shows him the feature is already in his system, just never switched on. That's what we do too: we look at what you already have first.",
+    cta: "See what you can switch on",
+    follow: "Alex and Switchy's stories, on",
+    alt: "Alex holds a new app icon while Switchy points to the same feature, already available, on his screen",
+  },
+  ru: {
+    eyebrow: "Прежде чем покупать ещё одно приложение",
+    title: "Погодите… а может, оно у вас уже есть?",
+    body: "У Алекса свой бизнес и много идей. Когда появляется новая задача, он думает о ещё одном приложении. Switchy показывает ему, что нужная функция уже есть в его системе — просто её не включили. Мы делаем так же: сначала смотрим, что у вас уже есть.",
+    cta: "Узнать, что можно включить у вас",
+    follow: "Истории Алекса и Switchy — в",
+    alt: "Алекс держит значок нового приложения, а Switchy показывает ту же функцию, уже доступную на его экране",
   },
 };

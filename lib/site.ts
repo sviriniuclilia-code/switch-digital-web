@@ -18,6 +18,14 @@ export const defaults: SiteData = {
   info: contactInfo,
 };
 
+function mergeInfo(saved: Partial<typeof contactInfo> | null | undefined): typeof contactInfo {
+  const out: Record<string, string> = { ...contactInfo };
+  for (const [k, v] of Object.entries(saved || {})) {
+    if (typeof v === "string" && v.trim()) out[k] = v.trim();
+  }
+  return out as typeof contactInfo;
+}
+
 /** Conținutul efectiv: din baza de date dacă există, altfel valorile implicite. */
 export async function getSiteContent(): Promise<SiteData> {
   try {
@@ -30,7 +38,9 @@ export async function getSiteContent(): Promise<SiteData> {
         en: r.en,
         // Baza de date poate fi mai veche decât codul și să nu aibă încă rusa.
         ru: r.ru ?? content.ru,
-        info: r.info,
+        // Câmpurile goale (sau lipsă, ex. Instagram/TikTok adăugate mai târziu)
+        // iau valoarea din cod, ca să nu dispară un link nou.
+        info: mergeInfo(r.info),
       };
     }
   } catch {

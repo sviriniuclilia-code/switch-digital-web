@@ -9,7 +9,8 @@ type Lead = {
 };
 
 const serviceLabel: Record<string, string> = {
-  odoo: "Odoo", website: "Site web", automation: "Automatizare / AI", consulting: "Consultanță", other: "Altceva",
+  existing: "Instrumente existente", odoo: "Odoo (fără licență)", automation: "Automatizare / AI", consulting: "Consultanță", other: "Altceva",
+  website: "Site web (opțiune veche)",
 };
 
 function TextInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
@@ -153,7 +154,7 @@ export default function AdminPage() {
                 <TextArea label="Subtitlu" value={c.hero.sub} onChange={(v) => edit((d) => (d[loc].hero.sub = v))} />
               </Card>
 
-              <Card title="Despre / Fondator">
+              <Card title="Despre / Fondatoare">
                 <TextArea label="Misiune" value={c.about.mission} onChange={(v) => edit((d) => (d[loc].about.mission = v))} />
                 <TextInput label="Nume fondator" value={c.about.founderName} onChange={(v) => edit((d) => (d[loc].about.founderName = v))} />
                 <TextInput label="Rol" value={c.about.founderRole} onChange={(v) => edit((d) => (d[loc].about.founderRole = v))} />
@@ -198,7 +199,9 @@ export default function AdminPage() {
                 <TextInput label="Email" value={draft.info.email} onChange={(v) => edit((d) => (d.info.email = v))} />
                 <TextInput label="Telefon" value={draft.info.phone} onChange={(v) => edit((d) => (d.info.phone = v))} />
                 <TextInput label="Locație" value={draft.info.location} onChange={(v) => edit((d) => (d.info.location = v))} />
+                <TextInput label="Instagram (link)" value={draft.info.instagram} onChange={(v) => edit((d) => (d.info.instagram = v))} />
                 <TextInput label="Facebook (link)" value={draft.info.facebook} onChange={(v) => edit((d) => (d.info.facebook = v))} />
+                <TextInput label="TikTok (link)" value={draft.info.tiktok} onChange={(v) => edit((d) => (d.info.tiktok = v))} />
                 <TextInput label="LinkedIn (link)" value={draft.info.linkedin} onChange={(v) => edit((d) => (d.info.linkedin = v))} />
               </Card>
             </div>

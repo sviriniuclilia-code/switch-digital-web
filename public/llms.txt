@@ -2,19 +2,19 @@
 
 > Consultanță și implementare de soluții digitale pentru antreprenori și companii mici și mijlocii din Republica Moldova. Principiul central: întâi extragem tot ce se poate din instrumentele pe care compania le are deja, apoi completăm doar ce lipsește cu adevărat.
 
-Switch Digital SRL — Chișinău, Moldova. Fondator: Lilia Sviriniuc, șapte ani în management și implementare de soluții digitale, inclusiv sisteme ERP în companii din Moldova.
+Switch Digital SRL — Chișinău, Moldova. Fondatoare: Lilia Sviriniuc, șapte ani în management și implementare de soluții digitale, inclusiv sisteme ERP în companii din Moldova.
 
 ## Ce face Switch Digital
 
 - Analiză și consultanță de procese — ce merită digitalizat și cu ce prioritate
-- Alegerea soluțiilor potrivite — Microsoft 365, Google Workspace, Odoo și altele, folosite la maximum
+- Alegerea soluțiilor potrivite — întâi ce are deja firma (Microsoft 365, Google Workspace și altele), folosit la maximum; pentru un sistem nou, și o variantă fără licență plătită: Odoo Community (open-source), unde clientul plătește doar adaptarea și găzduirea
 - Implementare și automatizare
 - Optimizare și suport pe termen lung
 - Pregătire și integrare AI
 
 ## Poziționare
 
-Majoritatea companiilor folosesc sub jumătate din soluțiile digitale pentru care plătesc deja — Office 365 rămâne Word, Excel și un loc de ținut fișiere; Odoo e folosit pentru o singură funcție, deși acoperă aproape tot ce-i trebuie unei afaceri. Când ceva nu merge, se cumpără altceva, mai comod, rareori mai bun.
+În firmele cu care lucrează, Switch Digital vede des că soluțiile digitale plătite sunt folosite doar parțial — Office 365 rămâne Word, Excel și un loc de ținut fișiere; Odoo e folosit pentru o singură funcție, deși acoperă aproape tot ce-i trebuie unei afaceri. Când ceva nu merge, se cumpără altceva, mai comod, rareori mai bun.
 
 Switch Digital lucrează invers: întâi scoate valoarea din ce există, apoi adaugă ce lipsește.
 
@@ -45,3 +45,11 @@ Diagnostic gratuit: o discuție despre procesele clientului, urmată de un rezum
 - Telefon: +373 60 360 488
 - LinkedIn: https://www.linkedin.com/company/switchdigitalmd
 - Locație: Chișinău, Moldova
+- [Confidențialitate](https://switchdigital.md/confidentialitate)
+
+## Rețele sociale
+
+- [Instagram](https://www.instagram.com/switchdigital_md/)
+- [Facebook](https://www.facebook.com/profile.php?id=61597170840144)
+- [TikTok](https://www.tiktok.com/@switchdigital.md)
+- [LinkedIn](https://www.linkedin.com/company/switchdigitalmd)
