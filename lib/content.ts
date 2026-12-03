@@ -413,7 +413,7 @@ export const switchyText: Record<
     title: "Stai puțin… nu cumva o ai deja?",
     body: "Alex are o firmă și multe idei. Când apare o nevoie nouă, se gândește la încă o aplicație. Switchy îi arată că funcția căutată e deja în sistemul lui, doar că n-a fost pornită. Asta facem și noi: căutăm întâi ce ai deja.",
     cta: "Vezi ce poți porni la tine",
-    follow: "Poveștile lui Alex și Switchy, pe",
+    follow: "Poveștile lui Alex și Switchy:",
     alt: "Alex ține o pictogramă de aplicație nouă, iar Switchy îi arată aceeași funcție, deja existentă, pe monitorul lui",
   },
   en: {
@@ -421,7 +421,7 @@ export const switchyText: Record<
     title: "Wait… don't you already have it?",
     body: "Alex runs a business and has plenty of ideas. When a new need comes up, he thinks of one more app. Switchy shows him the feature is already in his system, just never switched on. That's what we do too: we look at what you already have first.",
     cta: "See what you can switch on",
-    follow: "Alex and Switchy's stories, on",
+    follow: "Alex and Switchy's stories:",
     alt: "Alex holds a new app icon while Switchy points to the same feature, already available, on his screen",
   },
   ru: {
@@ -429,7 +429,7 @@ export const switchyText: Record<
     title: "Погодите… а может, оно у вас уже есть?",
     body: "У Алекса свой бизнес и много идей. Когда появляется новая задача, он думает о ещё одном приложении. Switchy показывает ему, что нужная функция уже есть в его системе — просто её не включили. Мы делаем так же: сначала смотрим, что у вас уже есть.",
     cta: "Узнать, что можно включить у вас",
-    follow: "Истории Алекса и Switchy — в",
+    follow: "Истории Алекса и Switchy:",
     alt: "Алекс держит значок нового приложения, а Switchy показывает ту же функцию, уже доступную на его экране",
   },
 };

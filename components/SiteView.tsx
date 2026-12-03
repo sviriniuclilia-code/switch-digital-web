@@ -7,6 +7,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import Logo from "./Logo";
 import { I } from "./icons";
+import SocialIcons from "./SocialIcons";
 
 /* Numărătoare crescătoare pentru statistici (ex. 0 → 100%) */
 function CountUp({ value }: { value: string }) {
@@ -54,16 +55,6 @@ function CountUp({ value }: { value: string }) {
   }, [value]);
 
   return <span ref={ref}>{display}</span>;
-}
-
-/* Ordinea butoanelor sociale. Un link gol nu apare. */
-export function socialLinks(info: Partial<Record<string, string>>) {
-  return [
-    { label: "Instagram", href: info.instagram },
-    { label: "Facebook", href: info.facebook },
-    { label: "TikTok", href: info.tiktok },
-    { label: "LinkedIn", href: info.linkedin },
-  ].filter((s): s is { label: string; href: string } => !!s.href);
 }
 
 type Info = { email: string; phone: string; location: string; instagram: string; facebook: string; tiktok: string; linkedin: string };
@@ -257,15 +248,10 @@ export default function SiteView({
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">{sw.title}</h2>
             <p className="mt-5 max-w-md leading-relaxed text-muted">{sw.body}</p>
             <a href="#contact" className="btn-primary mt-8">{sw.cta} {I.arrow({ className: "h-4 w-4" })}</a>
-            <p className="mt-6 text-sm text-muted">
-              {sw.follow}{" "}
-              {socialLinks(info).filter((s) => s.label !== "LinkedIn").map((s, i, arr) => (
-                <span key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-medium text-cyan-dark underline-offset-2 hover:underline">{s.label}</a>
-                  {i < arr.length - 2 ? ", " : i === arr.length - 2 ? (lang === "en" ? " and " : lang === "ru" ? " и " : " și ") : "."}
-                </span>
-              ))}
-            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <span className="text-sm text-muted">{sw.follow}</span>
+              <SocialIcons info={info} variant="light" only={["instagram", "facebook", "tiktok"]} />
+            </div>
           </div>
           <div data-reveal style={{ transitionDelay: "120ms" }}>
             <img src="/switchy-alex.webp" alt={sw.alt} width={1400} height={716} loading="lazy" className="h-auto w-full" />
@@ -355,11 +341,7 @@ export default function SiteView({
                 <li className="flex items-center gap-3">{I.pin({ className: "h-5 w-5 text-cyan-light" })}<span>{info.location}</span></li>
               </ul>
               <div className="mt-8 text-xs font-semibold uppercase tracking-widest text-muted2">{t.contact.follow}</div>
-              <div className="mt-3 flex flex-wrap gap-3">
-                {socialLinks(info).map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/15 px-4 py-2 text-sm transition hover:border-cyan">{s.label}</a>
-                ))}
-              </div>
+              <SocialIcons info={info} variant="dark" className="mt-3" />
             </div>
           </div>
         </div>
